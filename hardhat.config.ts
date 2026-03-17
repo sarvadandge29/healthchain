@@ -1,9 +1,9 @@
-import type { HardhatUserConfig } from "hardhat/config";
-
 import hardhatToolboxViemPlugin from "@nomicfoundation/hardhat-toolbox-viem";
-import { configVariable } from "hardhat/config";
+import { configVariable, defineConfig } from "hardhat/config";
+import * as dotenv from "dotenv";
+dotenv.config();
 
-const config: HardhatUserConfig = {
+export default defineConfig({
   plugins: [hardhatToolboxViemPlugin],
   solidity: {
     profiles: {
@@ -34,9 +34,12 @@ const config: HardhatUserConfig = {
       type: "http",
       chainType: "l1",
       url: configVariable("SEPOLIA_RPC_URL"),
-      accounts: [configVariable("SEPOLIA_PRIVATE_KEY")],
+      accounts: [configVariable("PRIVATE_KEY")],
+    },
+    polygonAmoy: {
+      type: "http",
+      url: configVariable("POLYGON_AMOY_RPC_URL"),
+      accounts: [configVariable("PRIVATE_KEY")]
     },
   },
-};
-
-export default config;
+});
